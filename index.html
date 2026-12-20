@@ -3,15 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjU2MCAyMTUgNDIwIDQxNSI+PHJlY3QgeD0iNTYwIiB5PSIyMTUiIHdpZHRoPSI0MjAiIGhlaWdodD0iNDE1IiByeD0iNzAiIGZpbGw9IiMwQjBGMTQiLz48cGF0aCBmaWxsPSIjZmZmIiBkPSJNNjQzIDMwNUM3MDUgMzEyIDc2MiAzMzYgNzkxIDM2NEw3MzUgMzY1QzY5MCAzNjYgNjYyIDMzOCA2NDMgMzA1WiIvPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik03MjEgMjYwQzc2MCAyNjcgODEyIDI5MyA4NDIgMzE2Qzg3NSAzNDIgOTA1IDM4NSA5MjggNDE4SDg2MFYzNzdDODM1IDM2MiA4MDAgMzQ2IDc3MCAzMjhDNzQ1IDMxMiA3MzIgMjg1IDcyMSAyNjBaIi8+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTg1MCA1NDNIODk2TDg2MiA1ODJIODUwWiIvPjxwYXRoIGQ9Ik04NjEgMzk5SDcwNkw2MzIgNDgxTDcwNSA1NjIuNUg4NTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI0MCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik03OTAgNDU4LjVMODI0IDQ4NEw3OTEgNTA5IiBmaWxsPSJub25lIiBzdHJva2U9IiM2RTYzRkYiIHN0cm9rZS13aWR0aD0iOSIvPjxwYXRoIGQ9Ik04NDMgNTE1LjVIODk3IiBmaWxsPSJub25lIiBzdHJva2U9IiM2RTYzRkYiIHN0cm9rZS13aWR0aD0iMTEiLz48L3N2Zz4=">
 <title>Coelho DEV · Desenvolvimento de Software</title>
 <meta name="claude:search" content="Site pessoal Coelho DEV, de Rafael Coelho, estudante de Ciência da Computação da UERJ que desenvolve em Python e C. A página abre com uma introdução em formato de terminal e traz projetos, formação, habilidades e contatos, com tema claro e escuro e animações. Também pode ser chamada de portfólio ou currículo online.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
---bg:#F5F7FA;--surface:#FFFFFF;--ink:#14181D;--muted:#58636F;--line:#DCE1E7;--accent:#1F5C7A;--on-accent:#FFFFFF;color-scheme:light;
+--bg:#F5F7FA;--surface:#FFFFFF;--ink:#14181D;--muted:#58636F;--line:#DCE1E7;--accent:#1F5C7A;--on-accent:#FFFFFF;--brand:#4F46E5;color-scheme:light;
 --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0D1117;--surface:#161B22;--ink:#E6EDF3;--muted:#8B96A3;--line:#263040;--accent:#58A6FF;--on-accent:#0D1117;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0D1117;--surface:#161B22;--ink:#E6EDF3;--muted:#8B96A3;--line:#263040;--accent:#58A6FF;--on-accent:#0D1117;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0D1117;--surface:#161B22;--ink:#E6EDF3;--muted:#8B96A3;--line:#263040;--accent:#58A6FF;--on-accent:#0D1117;--brand:#8A84FF;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0D1117;--surface:#161B22;--ink:#E6EDF3;--muted:#8B96A3;--line:#263040;--accent:#58A6FF;--on-accent:#0D1117;--brand:#8A84FF;color-scheme:dark}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;transition:background .3s,color .3s}
@@ -19,14 +20,18 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 a{color:inherit}
 header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;gap:14px;padding:8px clamp(14px,4vw,40px);background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 header.nav::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:var(--p,0%);background:var(--accent)}
-.logo{display:block;color:var(--accent);flex:none}
-.logo svg,.big svg{display:block;width:46px;height:42px}
-.mono path,.mono rect{fill:none;stroke:currentColor;stroke-width:4.2;stroke-linecap:round;stroke-linejoin:round}
-.mono rect{stroke-width:2.2;opacity:.55}
-.mono path{stroke-dasharray:1;animation:draw 1.5s .25s ease both}
+.logo{display:block;color:var(--ink);flex:none}
+.logo svg,.big svg{display:block;width:46px;height:46px}
+.lg .body{fill:none;stroke:currentColor;stroke-width:40;stroke-linejoin:round;stroke-linecap:butt;stroke-dasharray:1;animation:draw 1.3s .2s ease both}
+.lg .ear{fill:currentColor;animation:ear .7s ease both}
+.lg .e1{animation-delay:.9s}.lg .e2{animation-delay:1.05s}
+.lg .pr,.lg .us{fill:none;stroke:var(--brand);stroke-width:9;stroke-linecap:butt;stroke-linejoin:miter;animation:ear .5s 1.4s both}
+.lg .us{stroke-width:11}
+.lg .us{animation:ear .5s 1.4s both,blink 1s 2s steps(2) infinite}
+@keyframes ear{from{opacity:0;transform:translateY(10px)}}
 @keyframes draw{from{stroke-dashoffset:1}}
-.brand{font:700 15px var(--mono);letter-spacing:-.02em;text-decoration:none;white-space:nowrap;flex:none}
-.brand b{color:var(--accent);margin-left:2px}
+.brand{font:700 12.5px var(--mono);letter-spacing:.22em;text-transform:uppercase;text-decoration:none;white-space:nowrap;flex:none}
+.brand b{color:var(--brand);margin-left:.3em}
 nav{margin-left:auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
 nav::-webkit-scrollbar{display:none}
 nav a{font:500 13px var(--mono);color:var(--muted);text-decoration:none;padding:7px 10px;border-radius:8px;white-space:nowrap;transition:color .2s,background .2s}
@@ -65,9 +70,9 @@ h2::before{content:"~/";color:var(--accent);margin-right:8px}
 .js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease;transition-delay:calc(var(--i,0)*90ms)}
 .js .reveal.in{opacity:1;transform:none}
 .about{display:grid;gap:30px;grid-template-columns:auto 1fr;align-items:center}
-.big{color:var(--accent);padding:18px;border:1px solid var(--line);border-radius:22px;background:var(--surface)}
-.big svg{width:96px;height:88px}
-.big path{animation-play-state:paused}.in .big path{animation-play-state:running}
+.big{color:var(--ink);padding:18px;border:1px solid var(--line);border-radius:22px;background:var(--surface)}
+.big svg{width:112px;height:112px}
+.big .lg *{animation-play-state:paused}.in .big .lg *{animation-play-state:running}
 .about p{margin:0 0 14px;color:var(--muted);font-size:17px}
 .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .facts span{font:500 12.5px var(--mono);padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
@@ -105,8 +110,8 @@ footer{max-width:940px;margin:72px auto 0;padding:26px clamp(16px,4vw,40px) 40px
 </head>
 <body>
 <header class="nav">
-  <a class="logo mono" href="#topo" aria-label="Coelho DEV, voltar ao topo">
-    <svg viewBox="0 0 70 64" aria-hidden="true"><rect x="3" y="3" width="64" height="58" rx="15"/><path pathLength="1" d="M32 22a13 13 0 1 0 0 20"/><path pathLength="1" d="M42 18v28h5a14 14 0 0 0 0-28z"/></svg>
+  <a class="logo" href="#topo" aria-label="Coelho DEV, voltar ao topo">
+    <svg class="lg" viewBox="600 250 340 345" aria-hidden="true"><path class="ear e1" d="M643 305C705 312 762 336 791 364L735 365C690 366 662 338 643 305Z"/><path class="ear e2" d="M721 260C760 267 812 293 842 316C875 342 905 385 928 418H860V377C835 362 800 346 770 328C745 312 732 285 721 260Z"/><path class="ear e2" d="M850 543H896L862 582H850Z"/><path class="body" pathLength="1" d="M861 399H706L632 481L705 562.5H855"/><path class="pr" d="M790 458.5L824 484L791 509"/><path class="us" d="M843 515.5H897"/></svg>
   </a>
   <a class="brand" href="#topo">Coelho<b>DEV</b></a>
   <nav aria-label="Seções">
@@ -127,7 +132,7 @@ footer{max-width:940px;margin:72px auto 0;padding:26px clamp(16px,4vw,40px) 40px
 <section id="sobre">
   <h2 class="reveal">sobre</h2>
   <div class="about reveal" style="--i:1">
-    <div class="big mono"><svg viewBox="0 0 70 64" aria-hidden="true"><rect x="3" y="3" width="64" height="58" rx="15"/><path pathLength="1" d="M32 22a13 13 0 1 0 0 20"/><path pathLength="1" d="M42 18v28h5a14 14 0 0 0 0-28z"/></svg></div>
+    <div class="big"><svg class="lg" viewBox="600 250 340 345" aria-hidden="true"><path class="ear e1" d="M643 305C705 312 762 336 791 364L735 365C690 366 662 338 643 305Z"/><path class="ear e2" d="M721 260C760 267 812 293 842 316C875 342 905 385 928 418H860V377C835 362 800 346 770 328C745 312 732 285 721 260Z"/><path class="ear e2" d="M850 543H896L862 582H850Z"/><path class="body" pathLength="1" d="M861 399H706L632 481L705 562.5H855"/><path class="pr" d="M790 458.5L824 484L791 509"/><path class="us" d="M843 515.5H897"/></svg></div>
     <div>
       <p>Sou estudante de Ciência da Computação na UERJ, com base em Python, C e lógica de programação, em busca de oportunidade na área de desenvolvimento de software.</p>
       <p>Desenvolvo projetos próprios, como um RPG de terminal e um gerenciador de contatos em CSV, e estudo de forma contínua para evoluir como desenvolvedor.</p>
@@ -141,7 +146,7 @@ footer{max-width:940px;margin:72px auto 0;padding:26px clamp(16px,4vw,40px) 40px
   <div class="grid">
     <div class="reveal" style="--i:0"><article class="card"><h3>Pokémon RPG no Terminal</h3><p>Jogo de RPG com batalhas por turnos, sistema de captura e exploração, totalmente em linha de comando.</p><span class="tag">Python</span><span class="tag">CLI</span><br><a class="more" href="https://github.com/OCoelho-DEV/Pokemon-Terminal-RPG" target="_blank" rel="noopener">ver no GitHub →</a></article></div>
     <div class="reveal" style="--i:1"><article class="card"><h3>Agenda CSV</h3><p>Gerenciador de contatos com cadastro, busca, edição e remoção, ordenação e filtros, além de importação, exportação e validação de dados em CSV.</p><span class="tag">Python</span><span class="tag">CSV</span><br><a class="more" href="https://github.com/OCoelho-DEV/Projeto-Agenda-CSV" target="_blank" rel="noopener">ver no GitHub →</a></article></div>
-    <div class="reveal" style="--i:2"><article class="card"><h3>Repositórios de estudo</h3><p>Exercícios e estudos de programação que acompanham a minha evolução em C e Python.</p><span class="tag">C</span><span class="tag">Python</span><br><a class="more" href="https://github.com/OCoelho-DEV" target="_blank" rel="noopener">ver no GitHub →</a></article></div>
+    <div class="reveal" style="--i:2"><article class="card"><h3>Repositórios de estudo</h3><p>Exercícios e estudos de programação que acompanham a minha evolução em C e Python.</p><span class="tag">C</span><span class="tag">Python</span><br><a class="more" href="https://github.com/OCoelho-DEV/Python" target="_blank" rel="noopener">ver no GitHub →</a></article></div>
   </div>
 </section>
 
