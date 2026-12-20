@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rafael Coelho · Desenvolvimento de Software</title>
+<meta name="claude:search" content="Site pessoal de Rafael Coelho, estudante de Ciência da Computação da UERJ que desenvolve em Python e C. A página abre com uma introdução em formato de terminal e traz projetos, formação, habilidades e contatos, com tema claro e escuro e animações. Também pode ser chamada de portfólio ou currículo online.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#F5F7FA;--surface:#FFFFFF;--ink:#14181D;--muted:#58636F;--line:#DCE1E7;--accent:#1F5C7A;--on-accent:#FFFFFF;color-scheme:light;
+--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0D1117;--surface:#161B22;--ink:#E6EDF3;--muted:#8B96A3;--line:#263040;--accent:#58A6FF;--on-accent:#0D1117;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0D1117;--surface:#161B22;--ink:#E6EDF3;--muted:#8B96A3;--line:#263040;--accent:#58A6FF;--on-accent:#0D1117;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;transition:background .3s,color .3s}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+a{color:inherit}
+header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;gap:14px;padding:8px clamp(14px,4vw,40px);background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header.nav::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:var(--p,0%);background:var(--accent)}
+.logo{display:block;color:var(--accent);flex:none}
+.logo svg,.big svg{display:block;width:46px;height:42px}
+.mono path,.mono rect{fill:none;stroke:currentColor;stroke-width:4.2;stroke-linecap:round;stroke-linejoin:round}
+.mono rect{stroke-width:2.2;opacity:.55}
+.mono path{stroke-dasharray:1;animation:draw 1.5s .25s ease both}
+@keyframes draw{from{stroke-dashoffset:1}}
+nav{margin-left:auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{font:500 13px var(--mono);color:var(--muted);text-decoration:none;padding:7px 10px;border-radius:8px;white-space:nowrap;transition:color .2s,background .2s}
+nav a:hover{color:var(--ink);background:var(--surface)}
+nav a b{color:var(--accent);font-weight:500;margin-right:5px}
+.tbtn{flex:none;font:500 15px var(--mono);width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;transition:transform .3s}
+.tbtn:hover{transform:rotate(180deg)}
+.hero{position:relative;overflow:hidden;padding:clamp(28px,7vw,76px) clamp(14px,4vw,40px) 56px;
+background:radial-gradient(520px circle at var(--mx,50%) var(--my,25%),color-mix(in srgb,var(--accent) 20%,transparent),transparent 62%)}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;
+-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 10%,transparent 70%);mask-image:radial-gradient(ellipse at 50% 30%,#000 10%,transparent 70%);animation:drift 14s linear infinite}
+@keyframes drift{to{background-position:44px 44px}}
+.term{position:relative;max-width:780px;margin:0 auto;background:#0B0F14;border:1px solid #243041;border-radius:14px;box-shadow:0 28px 60px -24px rgba(0,0,0,.55);overflow:hidden;animation:rise .8s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(24px) scale(.98)}}
+.tbar{display:flex;align-items:center;gap:7px;padding:11px 14px;background:#121923;border-bottom:1px solid #243041;font:12px var(--mono);color:#6B7A8D}
+.tbar i{width:11px;height:11px;border-radius:50%;display:block}
+.tbar i:nth-child(1){background:#FF5F57}.tbar i:nth-child(2){background:#FEBC2E}.tbar i:nth-child(3){background:#28C840}
+.tbar span{margin-left:8px}
+.tbar button{margin-left:auto;font:12px var(--mono);background:none;border:1px solid #2A3646;color:#8B9AAC;border-radius:6px;padding:3px 9px;cursor:pointer}
+.tbar button:hover{color:#fff;border-color:#4A5A70}
+.tbody{padding:18px 20px 24px;font:14px/1.85 var(--mono);color:#C9D4DF;min-height:300px;word-break:break-word}
+.tbody div{min-height:1.85em}
+.p{color:#3DDC97}.d{color:#6CB6FF}.ok{color:#3DDC97}.hint{color:#6B7A8D}
+.tbody .name{color:#fff;font-weight:700;font-size:1.25em}
+.cur{display:inline-block;width:8px;height:1.1em;background:#3DDC97;vertical-align:-3px;margin-left:2px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px;opacity:0;transform:translateY(12px);transition:opacity .7s,transform .7s}
+.acts.show{opacity:1;transform:none}
+.btn{font:700 14px var(--mono);padding:12px 20px;border-radius:10px;text-decoration:none;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);transition:transform .2s,box-shadow .2s}
+.btn.g{background:transparent;color:var(--accent)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 24px -10px var(--accent)}
+main section{max-width:940px;margin:0 auto;padding:68px clamp(16px,4vw,40px) 8px}
+h2{font:700 clamp(22px,4vw,30px)/1.2 var(--mono);margin:0 0 26px;letter-spacing:-.02em}
+h2::before{content:"~/";color:var(--accent);margin-right:8px}
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease;transition-delay:calc(var(--i,0)*90ms)}
+.js .reveal.in{opacity:1;transform:none}
+.about{display:grid;gap:30px;grid-template-columns:auto 1fr;align-items:center}
+.big{color:var(--accent);padding:18px;border:1px solid var(--line);border-radius:22px;background:var(--surface)}
+.big svg{width:96px;height:88px}
+.big path{animation-play-state:paused}.in .big path{animation-play-state:running}
+.about p{margin:0 0 14px;color:var(--muted);font-size:17px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.facts span{font:500 12.5px var(--mono);padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+.facts b{color:var(--accent);font-weight:500}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{height:100%;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .15s,border-color .25s,box-shadow .25s}
+.card:hover{border-color:var(--accent);box-shadow:0 18px 40px -22px var(--accent)}
+.card h3{font:700 17px var(--mono);margin:0 0 10px}
+.card p{margin:0 0 16px;color:var(--muted);font-size:15px}
+.tag{font:500 12px var(--mono);color:var(--accent);padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--accent) 12%,transparent);margin-right:6px}
+.card a.more{display:inline-block;margin-top:14px;font:500 13px var(--mono);color:var(--accent);text-decoration:none}
+.card a.more:hover{text-decoration:underline}
+.edu{border-left:2px solid var(--accent);padding:4px 0 4px 22px}
+.edu h3{font:700 18px var(--mono);margin:0 0 4px}
+.edu p{margin:0;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:12px}
+.chip{display:flex;align-items:center;gap:12px;padding:10px 16px;border:1px solid var(--line);background:var(--surface);border-radius:999px;font:500 14px var(--mono);transition:transform .2s,border-color .2s}
+.chip:hover{transform:translateY(-3px);border-color:var(--accent)}
+.chip small{color:var(--muted);font-size:12px}
+.dots{display:inline-flex;gap:4px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--accent)}
+.in .dots i.on{animation:pop .45s calc(.3s + var(--d,0)*140ms) both}
+@keyframes pop{from{transform:scale(0)}}
+.legend{margin:18px 0 0;font:12px var(--mono);color:var(--muted)}
+.links{display:grid;gap:12px}
+.links a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;background:var(--surface);border:1px solid var(--line);border-radius:12px;text-decoration:none;font:500 14px var(--mono);transition:transform .2s,border-color .2s,padding .2s}
+.links a span{color:var(--muted);word-break:break-all;text-align:right}
+.links a:hover{transform:translateX(6px);border-color:var(--accent)}
+footer{max-width:940px;margin:72px auto 0;padding:26px clamp(16px,4vw,40px) 40px;border-top:1px solid var(--line);font:12px var(--mono);color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+@media (max-width:640px){.about{grid-template-columns:1fr}.big{justify-self:start}.logo+nav{margin-left:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .reveal{opacity:1;transform:none}}
+</style>
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<header class="nav">
+  <a class="logo mono" href="#topo" aria-label="Monograma RC, voltar ao topo">
+    <svg viewBox="0 0 70 64" aria-hidden="true"><rect x="3" y="3" width="64" height="58" rx="15"/><path pathLength="1" d="M12 46V18h8a8 8 0 0 1 0 16h-8M21 34l9 12"/><path pathLength="1" d="M58 25a11 11 0 1 0 0 14"/></svg>
+  </a>
+  <nav aria-label="Seções">
+    <a href="#sobre"><b>1</b>sobre</a><a href="#projetos"><b>2</b>projetos</a><a href="#formacao"><b>3</b>formação</a><a href="#habilidades"><b>4</b>habilidades</a><a href="#contato"><b>5</b>contato</a>
+  </nav>
+  <button class="tbtn" id="theme" aria-label="Alternar tema claro e escuro" title="Alternar tema">◐</button>
+</header>
+
+<main>
+<div class="hero" id="topo">
+  <div class="term" role="region" aria-label="Apresentação em terminal">
+    <div class="tbar"><i></i><i></i><i></i><span>rafael@rio: ~</span><button id="skip" type="button">pular ↵</button></div>
+    <div class="tbody" id="tb" aria-live="polite"></div>
+  </div>
+  <div class="acts" id="acts"><a class="btn" href="#projetos">ver projetos</a><a class="btn g" href="#contato">falar comigo</a></div>
+</div>
+
+<section id="sobre">
+  <h2 class="reveal">sobre</h2>
+  <div class="about reveal" style="--i:1">
+    <div class="big mono"><svg viewBox="0 0 70 64" aria-hidden="true"><rect x="3" y="3" width="64" height="58" rx="15"/><path pathLength="1" d="M12 46V18h8a8 8 0 0 1 0 16h-8M21 34l9 12"/><path pathLength="1" d="M58 25a11 11 0 1 0 0 14"/></svg></div>
+    <div>
+      <p>Sou estudante de Ciência da Computação na UERJ, com base em Python, C e lógica de programação, em busca de oportunidade na área de desenvolvimento de software.</p>
+      <p>Desenvolvo projetos próprios, como um RPG de terminal e um gerenciador de contatos em CSV, e estudo de forma contínua para evoluir como desenvolvedor.</p>
+      <div class="facts"><span><b>local</b> Rio de Janeiro, RJ</span><span><b>curso</b> UERJ · 2º período</span><span><b>foco</b> apps e programas</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="projetos">
+  <h2 class="reveal">projetos</h2>
+  <div class="grid">
+    <div class="reveal" style="--i:0"><article class="card"><h3>Pokémon RPG no Terminal</h3><p>Jogo de RPG com batalhas por turnos, sistema de captura e exploração, totalmente em linha de comando.</p><span class="tag">Python</span><span class="tag">CLI</span><br><a class="more" href="https://github.com/OCoelho-DEV" target="_blank" rel="noopener">ver no GitHub →</a></article></div>
+    <div class="reveal" style="--i:1"><article class="card"><h3>Agenda CSV</h3><p>Gerenciador de contatos com cadastro, busca, edição e remoção, ordenação e filtros, além de importação, exportação e validação de dados em CSV.</p><span class="tag">Python</span><span class="tag">CSV</span><br><a class="more" href="https://github.com/OCoelho-DEV" target="_blank" rel="noopener">ver no GitHub →</a></article></div>
+    <div class="reveal" style="--i:2"><article class="card"><h3>Repositórios de estudo</h3><p>Exercícios e estudos de programação que acompanham a minha evolução em C e Python.</p><span class="tag">C</span><span class="tag">Python</span><br><a class="more" href="https://github.com/OCoelho-DEV" target="_blank" rel="noopener">ver no GitHub →</a></article></div>
+  </div>
+</section>
+
+<section id="formacao">
+  <h2 class="reveal">formação</h2>
+  <div class="edu reveal" style="--i:1"><h3>Ciência da Computação · UERJ</h3><p>Cursando, 2º período · conclusão prevista: dezembro de 2030</p></div>
+</section>
+
+<section id="habilidades">
+  <h2 class="reveal">habilidades</h2>
+  <div class="chips reveal" style="--i:1">
+    <div class="chip">Python <small>intermediário</small><span class="dots"><i class="on" style="--d:0"></i><i class="on" style="--d:1"></i><i></i></span></div>
+    <div class="chip">Lógica de programação <small>intermediário</small><span class="dots"><i class="on" style="--d:0"></i><i class="on" style="--d:1"></i><i></i></span></div>
+    <div class="chip">C <small>básico</small><span class="dots"><i class="on" style="--d:0"></i><i></i><i></i></span></div>
+    <div class="chip">HTML <small>básico</small><span class="dots"><i class="on" style="--d:0"></i><i></i><i></i></span></div>
+    <div class="chip">CSS <small>básico</small><span class="dots"><i class="on" style="--d:0"></i><i></i><i></i></span></div>
+  </div>
+  <p class="legend reveal" style="--i:2">1 ponto = básico · 2 pontos = intermediário</p>
+</section>
+
+<section id="contato">
+  <h2 class="reveal">contato</h2>
+  <div class="links">
+    <a class="reveal" style="--i:0" href="mailto:coelhorafael512@gmail.com">e-mail <span>coelhorafael512@gmail.com</span></a>
+    <a class="reveal" style="--i:1" href="https://www.linkedin.com/in/rafael-coelho-66b081379" target="_blank" rel="noopener">linkedin <span>/in/rafael-coelho-66b081379</span></a>
+    <a class="reveal" style="--i:2" href="https://github.com/OCoelho-DEV" target="_blank" rel="noopener">github <span>github.com/OCoelho-DEV</span></a>
+  </div>
+</section>
+</main>
+
+<footer><span>© 2026 Rafael Coelho · Rio de Janeiro, RJ</span><span>dica: teclas 1 a 5 navegam pelas seções</span></footer>
+
+<script>
+(function(){
+var root=document.documentElement,reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+/* tema */
+document.getElementById("theme").addEventListener("click",function(){
+  var cur=root.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");
+  var next=cur==="dark"?"light":"dark";root.dataset.theme=next;
+  try{localStorage.setItem("theme",next)}catch(e){}
+});
+/* terminal */
+var tb=document.getElementById("tb"),acts=document.getElementById("acts"),skip=false;
+var L=[["c","whoami"],["o",'<span class="name">Rafael Coelho</span>'],["c","cat funcao.txt"],["o","Estudante de Ciência da Computação (UERJ) · Desenvolvimento de software"],["c","ls projetos/"],["o",'<span class="d">pokemon-rpg-terminal/</span>  <span class="d">agenda-csv/</span>  <span class="d">estudos-c-python/</span>'],["c","./abrir_portfolio.sh"],["o",'Carregando portfólio... <span class="ok">ok ✓</span>'],["o",'<span class="hint">dica: use as teclas 1 a 5 para navegar</span>']];
+var cur=document.createElement("span");cur.className="cur";
+function sleep(ms){return new Promise(function(r){setTimeout(r,skip||reduce?0:ms)})}
+async function run(){
+  for(var i=0;i<L.length;i++){
+    var d=document.createElement("div");tb.appendChild(d);
+    if(L[i][0]==="c"){
+      d.innerHTML='<span class="p">rafael@rio</span>:<span class="d">~</span>$ ';
+      var s=document.createElement("span");d.appendChild(s);d.appendChild(cur);
+      await sleep(350);
+      for(var k=0;k<L[i][1].length;k++){s.textContent+=L[i][1][k];await sleep(45)}
+      await sleep(300);
+    }else{d.innerHTML=L[i][1];await sleep(140)}
+  }
+  var f=document.createElement("div");f.innerHTML='<span class="p">rafael@rio</span>:<span class="d">~</span>$ ';f.appendChild(cur);tb.appendChild(f);
+  acts.classList.add("show");
+}
+document.getElementById("skip").addEventListener("click",function(){skip=true});
+addEventListener("keydown",function(e){if(e.key==="Enter")skip=true});
+run();
+/* brilho do hero */
+var hero=document.getElementById("topo");
+hero.addEventListener("pointermove",function(e){var r=hero.getBoundingClientRect();hero.style.setProperty("--mx",(e.clientX-r.left)+"px");hero.style.setProperty("--my",(e.clientY-r.top)+"px")});
+/* revelar ao rolar */
+var items=document.querySelectorAll(".reveal");
+if("IntersectionObserver" in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}})},{threshold:.15});
+  items.forEach(function(el){io.observe(el)});
+}else{items.forEach(function(el){el.classList.add("in")})}
+/* inclinação dos cards */
+if(!reduce&&matchMedia("(hover:hover)").matches){
+  document.querySelectorAll(".card").forEach(function(c){
+    c.addEventListener("pointermove",function(e){var r=c.getBoundingClientRect();c.style.setProperty("--rx",(-((e.clientY-r.top)/r.height-.5)*7)+"deg");c.style.setProperty("--ry",(((e.clientX-r.left)/r.width-.5)*9)+"deg")});
+    c.addEventListener("pointerleave",function(){c.style.setProperty("--rx","0deg");c.style.setProperty("--ry","0deg")});
+  });
+}
+/* progresso e teclas */
+var hd=document.querySelector("header.nav");
+addEventListener("scroll",function(){var h=root.scrollHeight-innerHeight;hd.style.setProperty("--p",(h>0?scrollY/h*100:0)+"%")},{passive:true});
+var ids=["sobre","projetos","formacao","habilidades","contato"];
+addEventListener("keydown",function(e){
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  var n=parseInt(e.key,10);if(n>=1&&n<=5){var el=document.getElementById(ids[n-1]);if(el)el.scrollIntoView({behavior:reduce?"auto":"smooth"})}
+});
+})();
+</script>
+</body>
+</html>
